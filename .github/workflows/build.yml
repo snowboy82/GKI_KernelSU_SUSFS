@@ -402,7 +402,7 @@ jobs:
           git fetch --depth=1 origin v5.6.4.2
           git checkout FETCH_HEAD
           cd ${{ github.workspace }}/kernel/common
-          sed -i 's/^EXTRA_CFLAGS += -Wno-error=date-time/EXTRA_CFLAGS += -Wno-error=date-time -Wno-error/' drivers/net/wireless/realtek/rtl8812au/Makefile
+          sed -i 's/^EXTRA_CFLAGS += -Wno-error=date-time/EXTRA_CFLAGS += -Wno-error=date-time -Wno-unknown-warning-option -Wno-error -w/' drivers/net/wireless/realtek/rtl8812au/Makefile
           sed -i '/rtl8xxxu/a obj-$(CONFIG_88XXAU) += rtl8812au/' drivers/net/wireless/realtek/Makefile
           sed -i '/rtl8xxxu/a source "drivers/net/wireless/realtek/rtl8812au/Kconfig"' drivers/net/wireless/realtek/Kconfig
           cat << 'EOF' >> wild_defconfig.fragment
