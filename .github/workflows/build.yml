@@ -399,7 +399,7 @@ jobs:
           cd drivers/net/wireless/realtek/rtl8812au
           git init
           git remote add origin https://github.com/aircrack-ng/rtl8812au.git
-          git fetch --depth=1 origin v5.6.4.2
+          git fetch --depth=1 origin HEAD
           git checkout FETCH_HEAD
           cd ${{ github.workspace }}/kernel/common
           sed -i 's/-Wno-stringop-overflow//g; s/-Wno-stringop-overread//g' drivers/net/wireless/realtek/rtl8812au/Makefile
