@@ -406,12 +406,16 @@ jobs:
           sed -i '/rtl8xxxu/a obj-$(CONFIG_88XXAU) += rtl8812au/' drivers/net/wireless/realtek/Makefile
           sed -i '/rtl8xxxu/a source "drivers/net/wireless/realtek/rtl8812au/Kconfig"' drivers/net/wireless/realtek/Kconfig
           cat << 'EOF' >> wild_defconfig.fragment
+          CONFIG_MODULES=y
+          CONFIG_MODULE_UNLOAD=y
+          CONFIG_MODVERSIONS=y
           CONFIG_CFG80211=y
           CONFIG_CFG80211_WEXT=y
           CONFIG_MAC80211=y
           CONFIG_MAC80211_MESH=y
-          CONFIG_88XXAU=y
+          CONFIG_88XXAU=m
           EOF
+
 
 
       - name: Apply Device-Specific Patches
@@ -475,6 +479,11 @@ jobs:
         with:
           version: ${{ inputs.version }}
           page_size: ${{ inputs.page_size }}
+          
+      - name: Copy 88XXau.ko to AnyKernel3
+        shell: bash
+        run: |
+          find ${{ github.workspace }} -name "88XXau.ko" -exec cp -v {} ${{ github.workspace }}/AnyKernel3/ \; || true
 
       - name: ABI gate
         continue-on-error: true
